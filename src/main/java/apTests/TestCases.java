@@ -8,7 +8,10 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import io.github.bonigarcia.wdm.WebDriverManager;
 //Selenium Imports
 import java.util.logging.Level;
+import org.apache.hc.core5.util.Identifiable;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
 
@@ -45,8 +48,49 @@ public class TestCases {
 
     public void testCase01() {
         System.out.println("Start Test case: testCase01");
-        driver.get("https://www.google.com");
+        driver.get("https://www.amazon.in/");
+        String currentUrl = driver.getCurrentUrl();
+
+        if(currentUrl.contains("amazon")){
+            System.out.print("Test Case Pass : URL contains amazon text in it");
+        }else{
+            System.out.print("Test Case Fail : URL does not contains amazon text in it");
+        }
+               
         System.out.println("end Test case: testCase01");
+    }
+
+    public void testCase02(){
+        System.out.println("Start Test case: testCase02");
+        String searchTerm = "laptop";
+
+        WebElement searchbar = driver.findElement(By.id("twotabsearchtextbox"));
+        searchbar.sendKeys(searchTerm);
+        driver.findElement(By.id("nav-search-submit-button")).click();
+        String productTitle = driver.findElement(By.xpath("(//a[contains(@class,'s-line-clamp-3')])[1]")).getText();
+        if(productTitle.toLowerCase().contains(searchTerm)){
+            System.out.print("Test Case Pass : Product title contains Search term in it");
+        }else{
+            System.out.print("Test Case Fail : Product title does not contains Search term in it");
+        }
+        System.out.println("end Test case: testCase02");
+
+    }
+    public void testCase03(){
+
+        System.out.println("Start Test case: testCase03");
+        driver.get("https://www.amazon.in/");
+        driver.findElement(By.xpath("//a[@data-csa-c-content-id='nav_cs_electronics']")).click();
+        String currentUrl = driver.getCurrentUrl();
+
+        if(currentUrl.contains("electronics")){
+            System.out.print("Test Case Pass : URL contains electronics text in it");
+        }else{
+            System.out.print("Test Case Fail : URL does not electronics amazon text in it");
+        }
+               
+        System.out.println("end Test case: testCase03");
+
     }
 
 }
